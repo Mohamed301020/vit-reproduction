@@ -1,0 +1,14 @@
+{
+  "test_images": 10000,
+  "best_step": 8250,
+  "last_step": 10000,
+  "best_correct": 9253,
+  "last_correct": 9253,
+  "different_predictions": 60,
+  "only_best_correct": 21,
+  "only_last_correct": 21,
+  "both_wrong_different_predictions": 18,
+  "changed_parameter_tensors": 152,
+  "mistakes_csv": "results/b32_best_vs_last_mistakes.csv",
+  "examples_png": "results/b32_best_vs_last_examples.png"
+}

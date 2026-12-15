@@ -1,0 +1,6 @@
+run_name,dataset,encoder,patch_size,image_size,pretrained_model,step,test_top1
+cifar100_b32_torch,cifar100,torch,32,384,vit_base_patch32_224.orig_in21k,8250,92.53
+cifar100_b32_torch,cifar100,torch,32,384,vit_base_patch32_224.orig_in21k,8250,92.53
+cifar100_b32_torch,cifar100,torch,32,384,vit_base_patch32_224.orig_in21k,10000,92.53
+cifar100_b32_custom,cifar100,custom,32,384,vit_base_patch32_224.orig_in21k,6500,92.33
+cifar100_b32_custom,cifar100,custom,32,384,vit_base_patch32_224.orig_in21k,10000,92.51

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vit-reproduction"
+version = "0.1.0"
+description = "PyTorch reproduction of Vision Transformer transfer experiments"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "torch",
+  "torchvision",
+  "timm",
+  "numpy",
+  "Pillow",
+  "PyYAML",
+  "safetensors",
+  "tqdm",
+]
+
+[project.optional-dependencies]
+dev = ["jupyterlab", "pytest", "matplotlib", "tensorboard"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

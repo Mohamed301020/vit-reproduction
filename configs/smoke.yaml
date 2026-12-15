@@ -1,0 +1,23 @@
+run_name: cifar100_smoke
+model:
+  variant: b32
+  image_size: 224
+  num_classes: 100
+  encoder_type: torch
+  dropout: 0.0
+pretrained_model: null
+data:
+  dataset: cifar100
+  root: data
+  validation_fraction: 0.02
+  num_workers: 0
+training:
+  steps: 2
+  batch_size: 2
+  accumulation_steps: 1
+  learning_rate: 0.01
+  momentum: 0.9
+  warmup_steps: 0
+  gradient_clip: 1.0
+  eval_every: 1
+  seed: 42
