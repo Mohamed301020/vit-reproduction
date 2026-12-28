@@ -1,0 +1,26 @@
+run_name: oxford_pets_l16_custom_500
+model:
+  variant: l16
+  image_size: 384
+  num_classes: 37
+  encoder_type: custom
+  dropout: 0.0
+pretrained_model: vit_large_patch16_224.orig_in21k
+data:
+  dataset: oxford_pets
+  root: data
+  target_types: category
+  validation_fraction: 0.1
+  num_workers: 4
+  download: true
+training:
+  steps: 500
+  batch_size: 2
+  accumulation_steps: 256
+  learning_rate: 0.003
+  momentum: 0.9
+  warmup_steps: 50
+  gradient_clip: 1.0
+  log_every: 1
+  eval_every: 50
+  seed: 42

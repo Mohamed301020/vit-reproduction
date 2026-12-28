@@ -72,6 +72,9 @@ def main() -> None:
     run_dir.mkdir(parents=True, exist_ok=True)
     best_accuracy = -1.0
     eval_every = int(train_config.get("eval_every", steps))
+    log_every = int(train_config.get("log_every", eval_every))
+    if eval_every < 1 or log_every < 1:
+        raise ValueError("eval_every and log_every must be positive")
 
     with (run_dir / "metrics.csv").open("w", newline="") as file:
         log = csv.DictWriter(file, fieldnames=["step", "train_loss", "val_top1", "lr"])
@@ -101,8 +104,12 @@ def main() -> None:
             current_lr = optimizer.param_groups[0]["lr"]
             scheduler.step()
 
-            if step % eval_every == 0 or step == steps:
-                val_score = accuracy(model, val_loader, device) if val_loader else None
+            evaluate_now = step % eval_every == 0 or step == steps
+            if step % log_every == 0 or evaluate_now:
+                val_score = (
+                    accuracy(model, val_loader, device)
+                    if evaluate_now and val_loader else None
+                )
                 record = {
                     "step": step,
                     "train_loss": round(total_loss, 6),
@@ -112,6 +119,7 @@ def main() -> None:
                 log.writerow(record)
                 file.flush()
                 print(record, flush=True)
+            if evaluate_now:
                 state = {
                     "model_state": model.state_dict(),
                     "config": experiment,

@@ -1,4 +1,4 @@
-"""Evaluate a saved model on the untouched CIFAR test set."""
+"""Evaluate a saved model on the untouched dataset test split."""
 
 import argparse
 import csv
