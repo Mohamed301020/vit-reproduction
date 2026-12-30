@@ -4,3 +4,4 @@ cifar100_b32_torch,cifar100,torch,32,384,vit_base_patch32_224.orig_in21k,8250,92
 cifar100_b32_torch,cifar100,torch,32,384,vit_base_patch32_224.orig_in21k,10000,92.53
 cifar100_b32_custom,cifar100,custom,32,384,vit_base_patch32_224.orig_in21k,6500,92.33
 cifar100_b32_custom,cifar100,custom,32,384,vit_base_patch32_224.orig_in21k,10000,92.51
+oxford_pets_l16_torch_500,oxford_pets,torch,16,384,vit_large_patch16_224.orig_in21k,500,94.3854
