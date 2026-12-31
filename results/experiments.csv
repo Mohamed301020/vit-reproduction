@@ -5,3 +5,5 @@ cifar100_b32_torch,cifar100,torch,32,384,vit_base_patch32_224.orig_in21k,10000,9
 cifar100_b32_custom,cifar100,custom,32,384,vit_base_patch32_224.orig_in21k,6500,92.33
 cifar100_b32_custom,cifar100,custom,32,384,vit_base_patch32_224.orig_in21k,10000,92.51
 oxford_pets_l16_torch_500,oxford_pets,torch,16,384,vit_large_patch16_224.orig_in21k,500,94.3854
+oxford_flowers_b32_custom_500,oxford_flowers,custom,32,384,vit_base_patch32_224.orig_in21k,500,97.5606
+oxford_flowers_b32_custom_500_lr001,oxford_flowers,custom,32,384,vit_base_patch32_224.orig_in21k,500,99.1218
